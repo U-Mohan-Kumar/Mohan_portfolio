@@ -90,15 +90,137 @@
     </p>
 </section>
 
-    <section class="section container" id="skills">
-      <div class="section-heading"><p class="eyebrow">WHAT I WORK WITH</p><h2>Technical <span>Skills</span></h2></div>
-      <div class="skill-grid">
-        <article class="skill-card"><div class="skill-icon">⌘</div><h3>Networking</h3><p>IP addressing, network fundamentals, routers, switches and network troubleshooting.</p></article>
-        <article class="skill-card"><div class="skill-icon">⌁</div><h3>Cybersecurity</h3><p>Add the security concepts, tools and practical skills you have studied or used.</p></article>
-        <article class="skill-card"><div class="skill-icon">⌬</div><h3>Electronics</h3><p>Add your electronics fundamentals, circuits, embedded systems and hardware skills.</p></article>
-        <article class="skill-card"><div class="skill-icon">{ }</div><h3>Programming & Tools</h3><p>Add only languages and tools you can confidently discuss in an interview.</p></article>
-      </div>
-    </section>
+  
+<!-- TECHNICAL SKILLS SECTION -->
+<section id="skills" class="skills-section">
+    <h2>Technical <span>Skills</span></h2>
+    <p class="skills-intro">
+        Technologies and technical areas I am learning and exploring
+        through engineering knowledge and practical experience.
+    </p>
+
+    <div class="skills-container">
+
+        <div class="skill-card">
+            <h3>🌐 Networking</h3>
+            <ul>
+                <li>Networking Fundamentals</li>
+                <li>OSI & TCP/IP Models</li>
+                <li>IP Addressing & Subnetting</li>
+                <li>LAN, WAN & MAN</li>
+                <li>Routing & Switching Fundamentals</li>
+                <li>DNS, DHCP & NAT</li>
+                <li>Network Troubleshooting</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <h3>🔐 Cybersecurity</h3>
+            <ul>
+                <li>Cybersecurity Fundamentals</li>
+                <li>Network Security Basics</li>
+                <li>Firewalls & Network Protection</li>
+                <li>Common Network Threats</li>
+                <li>Security Fundamentals</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <h3>🖥️ Networking Tools</h3>
+            <ul>
+                <li>Cisco Packet Tracer</li>
+                <li>Basic Router Configuration</li>
+                <li>Basic Switch Configuration</li>
+                <li>IP Connectivity Testing</li>
+                <li>Network Simulation</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <h3>⚡ Electronics</h3>
+            <ul>
+                <li>Electronics Fundamentals</li>
+                <li>PCB Knowledge</li>
+                <li>MCB & MCCB Knowledge</li>
+                <li>Electrical Components</li>
+                <li>Electronic Systems</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<style>
+.skills-section {
+    padding: 80px 8%;
+    background: #0b1220;
+    color: white;
+    text-align: center;
+}
+
+.skills-section h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.skills-section h2 span {
+    color: #00d4ff;
+}
+
+.skills-intro {
+    color: #aab6c8;
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+    text-align: left;
+}
+
+.skill-card {
+    background: #131f32;
+    border: 1px solid #263a52;
+    border-radius: 12px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    border-color: #00d4ff;
+}
+
+.skill-card h3 {
+    color: #00d4ff;
+    margin-bottom: 18px;
+}
+
+.skill-card ul {
+    padding-left: 20px;
+}
+
+.skill-card li {
+    color: #c2ccda;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-section h2 {
+        font-size: 30px;
+    }
+}
+</style>
+
 
     <section class="section container" id="projects">
       <div class="section-heading"><p class="eyebrow">SELECTED WORK</p><h2>My <span>Projects</span></h2><p class="section-intro">Each project can include its own explanation, diagrams, source code and a demonstration video.</p></div>
