@@ -52,12 +52,10 @@ body::before {
     }
 }
 
-.profile-photo {
-    width: 210px;
-    height: 210px;
+.profile-image {
+    width: 90px;
+    height: 90px;
     border-radius: 50%;
     object-fit: cover;
-    object-position: center;
-    border: 3px solid #39baff;
-    box-shadow: 0 0 20px rgba(0, 170, 255, 0.6);
+    display: block;
 }
