@@ -6,11 +6,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Google Search Console Verification -->
   <meta name="google-site-verification"
         content="UgiGzNGUjVvR2oyiFuR-Ss__IqJzJgbQQULKcY4A8dI">
 
-  <!-- SEO -->
   <title>U Mohan Kumar | ECE Engineer | Networking & Cybersecurity Portfolio</title>
 
   <meta name="description"
@@ -23,7 +21,6 @@
   <link rel="canonical"
         href="https://u-mohan-kumar.github.io/Mohan_portfolio/">
 
-  <!-- Social Media Preview -->
   <meta property="og:title"
         content="U Mohan Kumar | Engineering & Networking Portfolio">
 
@@ -37,9 +34,7 @@
 
   <meta property="og:site_name" content="Mohan Kumar Portfolio">
 
-  <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
@@ -47,11 +42,14 @@
 <canvas id="network-bg"></canvas>
 
 <!-- HEADER -->
+
 <header class="site-header">
+
   <nav class="nav container" aria-label="Main navigation">
 
-<href ="#home"> Mohan Kumar<span>.</span></a>
-    
+    <a class="logo" href="#home">
+      Mohan Kumar<span>.</span>
+    </a>
 
     <button class="menu-toggle"
             id="menuToggle"
@@ -61,23 +59,29 @@
     </button>
 
     <div class="nav-links" id="navLinks">
+
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
       <a href="#contact" class="nav-cta">Contact</a>
+
     </div>
 
   </nav>
+
 </header>
 
 <main>
 
-<!-- HERO SECTION -->
-<section class="hero container" id="home">
+<!-- =================================
+     HOME / STARTING SECTION
+================================= -->
 
-  <div class="hero-copy">
+<section class="modern-hero container" id="home">
+
+  <div class="modern-hero-content">
 
     <p class="eyebrow">HELLO, WELCOME TO MY PORTFOLIO</p>
 
@@ -91,7 +95,7 @@
       Aspiring Network Engineer
     </h3>
 
-    <p class="hero-text">
+    <p>
       I am an Electronics and Communication Engineering graduate
       with a Cybersecurity background and industrial experience.
       I am passionate about networking, electronic systems,
@@ -114,21 +118,18 @@
 
     <div class="social-links">
 
-      <!-- Replace with your actual LinkedIn profile URL -->
       <a href="u-mohan-kumar"
          target="_blank"
          rel="noopener noreferrer">
         LinkedIn ↗
       </a>
 
-      <!-- Replace with your actual GitHub profile URL -->
       <a href="https://github.com/U-Mohan-Kumar"
          target="_blank"
          rel="noopener noreferrer">
         GitHub ↗
       </a>
 
-      <!-- Replace with your actual email address -->
       <a href="mailto:mohankumar.u30@gmail.com">
         Email ↗
       </a>
@@ -137,13 +138,13 @@
 
   </div>
 
-  <div class="hero-card">
+  <div class="modern-profile-card">
 
-   <img src="portfolio.png" alt="profile photo" class="profile-image">
+    <img src="portfolio.png"
+         alt="U Mohan Kumar profile photo"
+         class="profile-image">
 
-    <p class="card-label">
-      ENGINEERING • TECHNOLOGY • LEARNING
-    </p>
+    <p>ENGINEERING • TECHNOLOGY • LEARNING</p>
 
     <h3>
       Curious mind.<br>
@@ -160,7 +161,10 @@
 </section>
 
 
-<!-- ABOUT ME -->
+<!-- =================================
+     ABOUT ME
+================================= -->
+
 <section class="section container" id="about">
 
   <div class="section-heading">
@@ -216,7 +220,10 @@
 </section>
 
 
-<!-- TECHNICAL SKILLS -->
+<!-- =================================
+     TECHNICAL SKILLS
+================================= -->
+
 <section class="skills-section" id="skills">
 
   <div class="section-heading">
@@ -253,7 +260,6 @@
 
     </div>
 
-
     <div class="skill-card">
 
       <h3>🔐 Cybersecurity</h3>
@@ -269,7 +275,6 @@
       </ul>
 
     </div>
-
 
     <div class="skill-card">
 
@@ -287,7 +292,6 @@
 
     </div>
 
-
     <div class="skill-card">
 
       <h3>⚡ Electronics & Electrical</h3>
@@ -303,7 +307,6 @@
 
     </div>
 
-
     <div class="skill-card">
 
       <h3>🔧 IoT & Cryptography</h3>
@@ -318,7 +321,6 @@
       </ul>
 
     </div>
-
 
     <div class="skill-card">
 
@@ -340,85 +342,10 @@
 </section>
 
 
-<!-- SKILLS SECTION STYLING -->
-<style>
+<!-- =================================
+     PROJECTS
+================================= -->
 
-.skills-section {
-  padding: 80px 8%;
-  background: #0b1220;
-  color: white;
-  text-align: center;
-}
-
-.skills-section h2 {
-  font-size: 38px;
-  margin-bottom: 15px;
-}
-
-.skills-section h2 span {
-  color: #00d4ff;
-}
-
-.skills-intro {
-  color: #aab6c8;
-  margin: 0 auto 40px;
-  max-width: 750px;
-  line-height: 1.7;
-}
-
-.skills-container {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 25px;
-  max-width: 1100px;
-  margin: auto;
-  text-align: left;
-}
-
-.skill-card {
-  background: #131f32;
-  border: 1px solid #263a52;
-  border-radius: 12px;
-  padding: 25px;
-  transition: 0.3s;
-}
-
-.skill-card:hover {
-  transform: translateY(-6px);
-  border-color: #00d4ff;
-}
-
-.skill-card h3 {
-  color: #00d4ff;
-  margin-bottom: 18px;
-}
-
-.skill-card ul {
-  padding-left: 20px;
-}
-
-.skill-card li {
-  color: #c2ccda;
-  margin-bottom: 12px;
-  line-height: 1.5;
-}
-
-@media (max-width: 768px) {
-
-  .skills-container {
-    grid-template-columns: 1fr;
-  }
-
-  .skills-section h2 {
-    font-size: 30px;
-  }
-
-}
-
-</style>
-
-
-<!-- PROJECTS -->
 <section class="section container" id="projects">
 
   <div class="section-heading">
@@ -434,43 +361,26 @@
 
   </div>
 
+  <div class="modern-project-grid">
 
-  <!-- PROJECT 1 -->
-  <div class="project-grid">
+    <!-- PROJECT 1 -->
 
-    <article class="project-card">
+    <article class="modern-project-card project-blue">
 
-      <div class="project-visual visual-one">
+      <div class="project-top">
 
-        <span>PROJECT 01</span>
+        <span class="project-status">Academic Project</span>
 
-        <strong>IoT & Security</strong>
+        <h3>
+          Secure IoT Ecosystem Design with Lightweight
+          Cryptographic Protocols
+        </h3>
 
       </div>
 
-      <div class="project-content">
+      <div class="project-bottom">
 
-        <p class="project-type">ACADEMIC PROJECT</p>
-
-        <h3>
-          Secure IoT Ecosystem Design with Lightweight Cryptographic Protocols
-        </h3>
-
-        <p>
-          An academic project focused on secure communication
-          for resource-constrained IoT devices using lightweight
-          cryptographic techniques.
-        </p>
-
-        <div class="tags">
-
-          <span>IoT</span>
-          <span>Cybersecurity</span>
-          <span>ECC</span>
-          <span>Cryptography</span>
-          <span>AES</span>
-
-        </div>
+        <p>IoT, Cybersecurity, ECC, Cryptography, AES</p>
 
         <details>
 
@@ -528,36 +438,22 @@
 
 
     <!-- PROJECT 2 -->
-    <article class="project-card">
 
-      <div class="project-visual visual-two">
+    <article class="modern-project-card project-green">
 
-        <span>TECHNICAL PRACTICE</span>
+      <div class="project-top">
 
-        <strong>Networking Lab</strong>
+        <span class="project-status">Learning & Practice</span>
+
+        <h3>
+          Computer Networking & Cisco Packet Tracer Practice
+        </h3>
 
       </div>
 
-      <div class="project-content">
+      <div class="project-bottom">
 
-        <p class="project-type">NETWORKING LEARNING</p>
-
-        <h3>Computer Networking & Cisco Packet Tracer Practice</h3>
-
-        <p>
-          Developing practical networking knowledge through
-          network simulation, device connectivity and
-          fundamental network configuration exercises.
-        </p>
-
-        <div class="tags">
-
-          <span>Networking</span>
-          <span>Packet Tracer</span>
-          <span>TCP/IP</span>
-          <span>LAN</span>
-
-        </div>
+        <p>Networking, Packet Tracer, TCP/IP, LAN</p>
 
         <details>
 
@@ -596,7 +492,10 @@
 </section>
 
 
-<!-- EXPERIENCE -->
+<!-- =================================
+     WORK EXPERIENCE
+================================= -->
+
 <section class="section container" id="experience">
 
   <div class="section-heading">
@@ -607,49 +506,74 @@
 
   </div>
 
+  <div class="experience-wrapper">
 
-  <article class="timeline-card">
+    <!-- CURRENT EXPERIENCE -->
 
-    <p class="project-type">CURRENT EXPERIENCE</p>
+    <article class="experience-item">
 
-    <h3>Technology Engineering</h3>
+      <div class="experience-logo">YT</div>
 
-    <h4>Yuzhan Technology Private India Limited</h4>
+      <div class="experience-details">
 
-    <p>
-      Currently working in the Technology Engineering field,
-      gaining professional exposure and developing technical
-      knowledge through industrial experience.
-    </p>
+        <span class="experience-status">Current Experience</span>
 
-    <p><strong>Duration:</strong> 6 months (as stated)</p>
+        <h3>Technology Engineering</h3>
 
-  </article>
+        <h4>Yuzhan Technology Private India Limited</h4>
 
+        <p class="experience-date">6 Months (as stated)</p>
 
-  <article class="timeline-card">
+        <p>
+          Currently working in the Technology Engineering field,
+          gaining professional exposure and developing technical
+          knowledge through industrial experience.
+        </p>
 
-    <p class="project-type">PREVIOUS EXPERIENCE</p>
+      </div>
 
-    <h3>Industrial Technical Experience</h3>
+    </article>
 
-    <h4>Schneider Electric</h4>
+    <div class="experience-divider"></div>
 
-    <p>
-      Worked for six months and gained practical exposure
-      to electrical and electronic components, including
-      Printed Circuit Boards (PCBs), Miniature Circuit
-      Breakers (MCBs) and Molded Case Circuit Breakers (MCCBs).
-    </p>
+    <!-- PREVIOUS EXPERIENCE -->
 
-    <p><strong>Duration:</strong> 6 months</p>
+    <article class="experience-item">
 
-  </article>
+      <div class="experience-logo">SE</div>
+
+      <div class="experience-details">
+
+        <span class="experience-status previous">
+          Previous Experience
+        </span>
+
+        <h3>Industrial Technical Experience</h3>
+
+        <h4>Schneider Electric</h4>
+
+        <p class="experience-date">6 Months</p>
+
+        <p>
+          Gained practical exposure to electrical and electronic
+          components, including Printed Circuit Boards (PCBs),
+          Miniature Circuit Breakers (MCBs) and Molded Case
+          Circuit Breakers (MCCBs).
+        </p>
+
+      </div>
+
+    </article>
+
+  </div>
 
 </section>
 
 
-<!-- EDUCATION -->
+<!-- =================================
+     EDUCATION
+================================= -->
+
 <section class="section container" id="education">
 
   <div class="section-heading">
@@ -660,30 +584,45 @@
 
   </div>
 
-  <article class="timeline-card">
+  <div class="education-wrapper">
 
-    <p class="project-type">BACHELOR'S DEGREE</p>
+    <article class="education-card">
 
-    <h3>
-      B.Tech – Electronics and Communication Engineering
-    </h3>
+      <span class="education-status">Bachelor's Degree</span>
 
-    <p>
-      Academic background in Electronics and Communication
-      Engineering with a Cybersecurity specialization/background.
-    </p>
+      <h3>
+        B.Tech – Electronics and Communication Engineering
+      </h3>
 
-    <p>
-      Areas of interest include Computer Networking,
-      Cybersecurity, Electronic Systems and IoT.
-    </p>
+      <p>
+        Academic background in Electronics and Communication
+        Engineering with a Cybersecurity specialization/background.
+      </p>
 
-  </article>
+      <div class="education-tags">
+
+        <span>Electronics</span>
+        <span>Communication</span>
+        <span>Cybersecurity</span>
+
+      </div>
+
+      <p class="education-interest">
+        Areas of interest include Computer Networking,
+        Cybersecurity, Electronic Systems and IoT.
+      </p>
+
+    </article>
+
+  </div>
 
 </section>
 
 
-<!-- CERTIFICATIONS -->
+<!-- =================================
+     CERTIFICATIONS
+================================= -->
+
 <section class="section container" id="certifications">
 
   <div class="section-heading">
@@ -711,7 +650,10 @@
 </section>
 
 
-<!-- CONTACT -->
+<!-- =================================
+     CONTACT
+================================= -->
+
 <section class="contact-section" id="contact">
 
   <div class="container contact-inner">
@@ -727,28 +669,40 @@
       Electronics and Cybersecurity.
     </p>
 
-    <!-- Replace with your real email -->
-    
-<!-- Contact Me Button -->
+    <a class="button primary"
+       href="mailto:mohankumar.u30@gmail.com">
+      Email Me
+    </a>
 
-<!-- Email Button -->
-<a class="button primary"
-   href="mailto:mohankumar.u30@gmail.com">
-    Email Me
-</a>
+    <a class="button primary"
+       href="tel:+919391710120">
+      Call Me: +91 9391710120
+    </a>
 
-<!-- Phone Number -->
-<a class="button primary"
-   href="tel:+919391710120">
-    Call Me: +91 9391710120
-</a>
+  </div>
 
+</section>
+
+</main>
 
 
-   
-    </section>
-  </main>
-  <footer><div class="container footer-inner"><p>© <span id="year"></span> Mohan Kumar. All rights reserved.</p><a href="#home">Back to top ↑</a></div></footer>
-  <script src="script.js"></script>
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="container footer-inner">
+
+    <p>
+      © <span id="year"></span> Mohan Kumar. All rights reserved.
+    </p>
+
+    <a href="#home">Back to top ↑</a>
+
+  </div>
+
+</footer>
+
+<script src="script.js"></script>
+
 </body>
 </html>
