@@ -1181,30 +1181,61 @@ section {
   }
 }
 
-/* MOBILE NAVIGATION MENU */
+
+/* FIX MOBILE NAVIGATION MENU */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10000;
+}
+
+.nav {
+    position: relative;
+}
+
 @media (max-width: 768px) {
 
+    .menu-toggle {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10002;
+    }
+
     .nav-links {
-        display: none;
+        display: none !important;
         position: absolute;
         top: 100%;
         left: 0;
+        right: 0;
         width: 100%;
         background: #111827;
-        flex-direction: column;
+        flex-direction: column !important;
         align-items: center;
-        padding: 20px 0;
-        gap: 20px;
-        z-index: 9999;
-        border-top: 1px solid #334155;
+        gap: 0 !important;
+        padding: 12px 0;
+        border: 1px solid #334155;
+        border-radius: 0 0 16px 16px;
+        z-index: 10001;
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
     }
 
     .nav-links.active {
-        display: flex;
+        display: flex !important;
     }
 
-    .menu-toggle {
-        display: flex;
-        cursor: pointer;
+    .nav-links a {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 15px 20px;
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    .nav-links a:hover {
+        background: #1e293b;
     }
 }
