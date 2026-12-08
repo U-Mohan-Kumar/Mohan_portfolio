@@ -1180,3 +1180,31 @@ section {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* MOBILE NAVIGATION MENU */
+@media (max-width: 768px) {
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #111827;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        gap: 20px;
+        z-index: 9999;
+        border-top: 1px solid #334155;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: flex;
+        cursor: pointer;
+    }
+}
