@@ -5,61 +5,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>U Mohan Kumar | Engineering & Networking Portfolio</title>
+  <title>U Mohan Kumar | Network Engineer Portfolio</title>
 
-  <meta name="description" content="U Mohan Kumar's portfolio in Electronics, Networking and Cybersecurity.">
+  <meta name="description" content="U Mohan Kumar - Electronics and Communication Engineering, Networking, Cybersecurity and Technology Engineering Portfolio.">
+
   <meta name="author" content="U Mohan Kumar">
   <meta name="robots" content="index, follow">
 
   <link rel="canonical" href="https://u-mohan-kumar.github.io/Mohan_portfolio/">
 
+  <meta name="google-site-verification" content="UgiGzNGjUjVvR2oyiFuR-Ss__IqJzJgbQQULKcY4A8dI">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <canvas id="network-bg" aria-hidden="true"></canvas>
-
-  <!-- AUTOMATIC WELCOME INTRO -->
-  <div class="intro-screen" id="introScreen">
-    <div class="intro-content">
-
-      <p class="intro-greeting" id="introGreeting">WELCOME</p>
-
-      <h1 id="introTitle">Welcome to My Profile</h1>
-
-      <p class="intro-subtitle" id="introSubtitle">
-        I'm U Mohan Kumar
-      </p>
-
-      <p class="intro-role" id="introRole">
-        Aspiring Network Engineer
-      </p>
-
-    </div>
-
-    <div class="intro-progress">
-      <span id="introProgress"></span>
-    </div>
-  </div>
+  <!-- BACKGROUND -->
+  <div class="circuit-background" aria-hidden="true"></div>
+  <div class="background-glow" aria-hidden="true"></div>
 
   <!-- HEADER -->
   <header class="site-header">
-
     <nav class="nav container">
 
-      <a href="#home" class="logo">Mohan<span>.</span></a>
+      <a href="#home" class="logo">
+        Mohan<span>.</span>
+      </a>
 
-      <button class="menu-toggle" id="menuToggle"
-        type="button"
-        aria-label="Open navigation menu"
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation"
         aria-expanded="false"
-        aria-controls="navLinks">
+        aria-controls="navLinks"
+        type="button">
 
         <span></span>
         <span></span>
@@ -68,7 +53,6 @@
       </button>
 
       <ul class="nav-links" id="navLinks">
-
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
@@ -76,41 +60,48 @@
         <li><a href="#experience">Experience</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#certifications">Certifications</a></li>
-        <li><a href="#contact">Contact Me</a></li>
-
+        <li><a href="#contact" class="contact-button">Contact Me</a></li>
       </ul>
 
     </nav>
-
   </header>
 
   <main>
 
-    <!-- HOME -->
+    <!-- HERO SECTION -->
     <section class="hero section" id="home">
 
       <div class="container hero-grid">
 
-        <div class="hero-copy reveal">
+        <div class="hero-copy">
 
-          <p class="eyebrow">
+          <p class="welcome-text">
             <span class="status-dot"></span>
             HELLO, WELCOME TO MY PORTFOLIO
           </p>
 
-          <h1>I'm <span class="gradient-text">U Mohan Kumar</span></h1>
+          <h1>
+            I'm <span class="gradient-text">U Mohan Kumar</span>
+          </h1>
 
-          <h2>Electronics & Communication Engineering</h2>
+          <h2>
+            Electronics & Communication Engineering
+          </h2>
 
-          <p class="hero-tagline">
-            Technology Engineering | Electronics | Aspiring Network Engineer
+          <p class="hero-role">
+            Technology Engineering
+            <span>|</span>
+            Electronics
+            <span>|</span>
+            Aspiring Network Engineer
           </p>
 
           <p class="hero-description">
-            I am an Electronics and Communication Engineering graduate
-            with a Cybersecurity background and industrial experience.
-            I am interested in networking, technology engineering,
-            cybersecurity and practical technical solutions.
+            I am an Electronics and Communication Engineering
+            graduate with a Cybersecurity background and
+            industrial experience. I am interested in networking,
+            technology engineering, cybersecurity and practical
+            technical solutions.
           </p>
 
           <div class="hero-buttons">
@@ -120,10 +111,10 @@
             </a>
 
             <a href="resume/Mohan_Kumar_resume.pdf"
-              class="btn btn-outline"
-              target="_blank"
-              rel="noopener">
-              Download Resume ↓
+               class="btn btn-outline"
+               target="_blank"
+               rel="noopener">
+              ↓ Download Resume
             </a>
 
           </div>
@@ -131,27 +122,39 @@
           <div class="social-links">
 
             <a href="https://github.com/U-Mohan-Kumar"
-              target="_blank" rel="noopener">GitHub ↗</a>
+               target="_blank"
+               rel="noopener">
+              GitHub ↗
+            </a>
 
-            <a href="mailto:mohankumar.u30@gmail.com">Email ↗</a>
+            <a href="mailto:mohankumar.u30@gmail.com">
+              Email ↗
+            </a>
 
           </div>
 
         </div>
 
-        <div class="hero-profile-card reveal">
+        <!-- PROFILE CARD -->
+        <div class="hero-profile-card">
 
-          <div class="profile-glow"></div>
+          <div class="profile-ring">
+            <div class="profile-image-wrap">
 
-          <div class="profile-image-wrap">
-            <img src="portfolio.png" alt="U Mohan Kumar">
+              <img
+                src="portfolio.png"
+                alt="U Mohan Kumar profile photo">
+
+            </div>
           </div>
 
           <p class="profile-label">
             ENGINEERING • TECHNOLOGY • LEARNING
           </p>
 
-          <h3>Curious mind.<br>
+          <h3>
+            Curious mind.
+            <br>
             <span>Practical solutions.</span>
           </h3>
 
@@ -165,7 +168,9 @@
 
       </div>
 
-      <a href="#about" class="scroll-indicator">SCROLL ↓</a>
+      <a href="#about" class="scroll-indicator">
+        EXPLORE MORE ↓
+      </a>
 
     </section>
 
@@ -174,30 +179,33 @@
 
       <div class="container">
 
-        <div class="section-heading reveal">
+        <div class="section-heading">
           <p class="eyebrow">GET TO KNOW ME</p>
           <h2>About <span class="gradient-text">Me</span></h2>
+          <p>My education, experience and technical interests.</p>
         </div>
 
-        <div class="about-card glass-card reveal">
+        <div class="about-card glass-card">
 
           <p>
-            I am an Electronics and Communication Engineering graduate
-            with an academic background in Cybersecurity.
-            My interests include computer networking, network security,
-            electronics and technology engineering.
+            I am an Electronics and Communication Engineering
+            graduate with an academic background in Cybersecurity.
+            My interests include computer networking, network
+            security, electronics and technology engineering.
           </p>
 
           <p>
-            Currently, I am working in the Technology Engineering field
-            at Yuzhan Technology Private India Limited.
+            Currently, I am working in the Technology Engineering
+            field at Yuzhan Technology Private India Limited.
             I have also gained industrial technical exposure at
-            Schneider Electric, including PCBs, MCBs and MCCBs.
+            Schneider Electric, including PCBs, MCBs, MCCBs and
+            electrical/electronic components.
           </p>
 
           <p>
             I am continuously developing my technical knowledge
-            through practical learning, networking labs and projects.
+            through practical learning, networking labs and
+            project-based experience.
           </p>
 
         </div>
@@ -211,41 +219,66 @@
 
       <div class="container">
 
-        <div class="section-heading reveal">
+        <div class="section-heading">
           <p class="eyebrow">WHAT I WORK WITH</p>
           <h2>Technical <span class="gradient-text">Skills</span></h2>
+          <p>Technical areas I have studied and practised.</p>
         </div>
 
         <div class="skills-grid">
 
-          <article class="skill-card glass-card reveal">
+          <article class="skill-card glass-card">
+            <div class="skill-icon">⌘</div>
             <h3>Networking</h3>
-            <p>OSI Model, TCP/IP, IPv4, subnetting, LAN, WAN, DNS, DHCP, NAT, routing and switching.</p>
+            <p>
+              OSI Model, TCP/IP, IPv4, subnetting, LAN, WAN,
+              DNS, DHCP, NAT, routing and switching fundamentals.
+            </p>
           </article>
 
-          <article class="skill-card glass-card reveal">
+          <article class="skill-card glass-card">
+            <div class="skill-icon">◈</div>
             <h3>Cybersecurity</h3>
-            <p>Network security, firewall basics, authentication, encryption and secure communication.</p>
+            <p>
+              Network security fundamentals, firewall basics,
+              authentication, encryption and secure communication.
+            </p>
           </article>
 
-          <article class="skill-card glass-card reveal">
+          <article class="skill-card glass-card">
+            <div class="skill-icon">⌘</div>
             <h3>Networking Tools</h3>
-            <p>Cisco Packet Tracer, router and switch configuration practice.</p>
+            <p>
+              Cisco Packet Tracer, router and switch configuration
+              practice and basic network troubleshooting.
+            </p>
           </article>
 
-          <article class="skill-card glass-card reveal">
+          <article class="skill-card glass-card">
+            <div class="skill-icon">⌁</div>
             <h3>Electronics</h3>
-            <p>PCB exposure, MCB, MCCB and electrical components.</p>
+            <p>
+              PCB exposure, MCB, MCCB and electrical/electronic
+              component fundamentals.
+            </p>
           </article>
 
-          <article class="skill-card glass-card reveal">
+          <article class="skill-card glass-card">
+            <div class="skill-icon">{ }</div>
             <h3>Programming & Web</h3>
-            <p>Python fundamentals, HTML, CSS, VS Code and GitHub.</p>
+            <p>
+              Python fundamentals, HTML, CSS, Visual Studio Code
+              and GitHub basics.
+            </p>
           </article>
 
-          <article class="skill-card glass-card reveal">
+          <article class="skill-card glass-card">
+            <div class="skill-icon">⚙</div>
             <h3>Technology Engineering</h3>
-            <p>Industrial technical exposure and practical problem-solving.</p>
+            <p>
+              Industrial technical exposure, engineering concepts
+              and practical problem-solving.
+            </p>
           </article>
 
         </div>
@@ -259,38 +292,57 @@
 
       <div class="container">
 
-        <div class="section-heading reveal">
+        <div class="section-heading">
           <p class="eyebrow">MY PRACTICAL WORK</p>
           <h2>Featured <span class="gradient-text">Projects</span></h2>
+          <p>Academic and practical learning projects.</p>
         </div>
 
         <div class="projects-grid">
 
-          <article class="project-card glass-card reveal">
+          <article class="project-card glass-card">
+
             <p class="project-number">01 / CYBERSECURITY</p>
+
             <h3>Secure IoT Ecosystem Design</h3>
+
             <p>
               Secure IoT ecosystem design using lightweight
-              cryptographic protocols, authentication, key exchange
-              and encryption.
+              cryptographic protocols. The project explores
+              authentication, key exchange, encryption and
+              integrity for resource-constrained IoT devices.
             </p>
+
             <div class="tag-list">
-              <span>IoT</span><span>ECC</span><span>ECDH</span>
-              <span>HKDF</span><span>AES</span><span>Python</span>
+              <span>IoT</span>
+              <span>ECC</span>
+              <span>ECDH</span>
+              <span>HKDF</span>
+              <span>AES</span>
+              <span>Python</span>
             </div>
+
           </article>
 
-          <article class="project-card glass-card reveal">
+          <article class="project-card glass-card">
+
             <p class="project-number">02 / NETWORKING</p>
+
             <h3>Networking Lab</h3>
+
             <p>
-              Practical exercises covering network topologies,
-              IP addressing, subnetting and connectivity testing
-              using Cisco Packet Tracer.
+              Practical networking exercises covering basic
+              network topologies, IP addressing, subnetting and
+              connectivity testing using Cisco Packet Tracer.
             </p>
+
             <div class="tag-list">
-              <span>Packet Tracer</span><span>IPv4</span><span>LAN</span>
+              <span>Packet Tracer</span>
+              <span>IPv4</span>
+              <span>LAN</span>
+              <span>Networking</span>
             </div>
+
           </article>
 
         </div>
@@ -304,27 +356,51 @@
 
       <div class="container">
 
-        <div class="section-heading reveal">
+        <div class="section-heading">
           <p class="eyebrow">MY PROFESSIONAL JOURNEY</p>
           <h2>Work <span class="gradient-text">Experience</span></h2>
         </div>
 
         <div class="timeline">
 
-          <article class="timeline-item glass-card reveal">
+          <article class="timeline-item glass-card">
+
+            <span class="timeline-dot"></span>
+
             <p class="timeline-status">CURRENT EXPERIENCE</p>
+
             <h3>Technology Engineering</h3>
+
             <h4>Yuzhan Technology Private India Limited</h4>
+
             <p class="timeline-duration">6 Months (as stated)</p>
-            <p>Currently working in the Technology Engineering field.</p>
+
+            <p>
+              Currently working in the Technology Engineering
+              field, gaining practical industrial and
+              technical experience.
+            </p>
+
           </article>
 
-          <article class="timeline-item glass-card reveal">
+          <article class="timeline-item glass-card">
+
+            <span class="timeline-dot"></span>
+
             <p class="timeline-status">PREVIOUS EXPERIENCE</p>
+
             <h3>Industrial Technical Experience</h3>
+
             <h4>Schneider Electric</h4>
+
             <p class="timeline-duration">6 Months</p>
-            <p>Exposure to PCBs, MCBs, MCCBs and electrical/electronic components.</p>
+
+            <p>
+              Gained exposure to PCBs, MCBs, MCCBs and
+              electrical/electronic components in an
+              industrial technical environment.
+            </p>
+
           </article>
 
         </div>
@@ -338,16 +414,28 @@
 
       <div class="container">
 
-        <div class="section-heading reveal">
+        <div class="section-heading">
           <p class="eyebrow">ACADEMIC BACKGROUND</p>
           <h2>My <span class="gradient-text">Education</span></h2>
         </div>
 
-        <article class="education-card glass-card reveal">
+        <article class="education-card glass-card">
+
+          <div class="education-icon">🎓</div>
+
           <div>
-            <h3>B.Tech – Electronics and Communication Engineering</h3>
+            <h3>
+              B.Tech – Electronics and Communication Engineering
+            </h3>
+
             <p>Cybersecurity background / specialization</p>
+
+            <p class="education-note">
+              Academic background in Electronics and Communication
+              Engineering with a focus on cybersecurity concepts.
+            </p>
           </div>
+
         </article>
 
       </div>
@@ -359,14 +447,26 @@
 
       <div class="container">
 
-        <div class="section-heading reveal">
+        <div class="section-heading">
           <p class="eyebrow">LEARNING & ACHIEVEMENTS</p>
-          <h2>Certifications & <span class="gradient-text">Achievements</span></h2>
+          <h2>
+            Certifications &
+            <span class="gradient-text">Achievements</span>
+          </h2>
+          <p>Professional learning and verified achievements.</p>
         </div>
 
-        <div class="certificate-placeholder glass-card reveal">
+        <div class="certificate-placeholder glass-card">
+
+          <div class="skill-icon">✧</div>
+
           <h3>Certificates will be added here</h3>
-          <p>Add verified certificate images or PDF links here.</p>
+
+          <p>
+            Add your certificate images or PDF links when they
+            are ready. Only verified certifications should be listed.
+          </p>
+
         </div>
 
       </div>
@@ -378,29 +478,53 @@
 
       <div class="container">
 
-        <div class="section-heading reveal">
+        <div class="section-heading">
           <p class="eyebrow">LET'S CONNECT</p>
           <h2>Contact <span class="gradient-text">Me</span></h2>
+          <p>
+            Feel free to reach out for professional opportunities
+            and technical discussions.
+          </p>
         </div>
 
         <div class="contact-grid">
 
-          <a class="contact-card glass-card reveal"
-            href="mailto:mohankumar.u30@gmail.com">
-            <span>EMAIL</span>
-            <strong>mohankumar.u30@gmail.com</strong>
+          <a class="contact-card glass-card"
+             href="mailto:mohankumar.u30@gmail.com">
+
+            <span class="contact-icon">✉</span>
+
+            <span>
+              <small>EMAIL</small>
+              <strong>mohankumar.u30@gmail.com</strong>
+            </span>
+
           </a>
 
-          <a class="contact-card glass-card reveal"
-            href="tel:+919391710120">
-            <span>PHONE</span>
-            <strong>+91 9391710120</strong>
+          <a class="contact-card glass-card"
+             href="tel:+919391710120">
+
+            <span class="contact-icon">☎</span>
+
+            <span>
+              <small>PHONE</small>
+              <strong>+91 9391710120</strong>
+            </span>
+
           </a>
 
-          <a class="contact-card glass-card reveal"
-            href="https://github.com/U-Mohan-Kumar">
-            <span>GITHUB</span>
-            <strong>U-Mohan-Kumar</strong>
+          <a class="contact-card glass-card"
+             href="https://github.com/U-Mohan-Kumar"
+             target="_blank"
+             rel="noopener">
+
+            <span class="contact-icon">⌘</span>
+
+            <span>
+              <small>GITHUB</small>
+              <strong>U-Mohan-Kumar ↗</strong>
+            </span>
+
           </a>
 
         </div>
@@ -413,11 +537,24 @@
 
   <!-- FOOTER -->
   <footer class="site-footer">
+
     <div class="container footer-inner">
-      <a href="#home" class="logo">Mohan<span>.</span></a>
-      <p>© <span id="year"></span> U Mohan Kumar. All rights reserved.</p>
-      <a href="#home">Back to top ↑</a>
+
+      <a href="#home" class="logo">
+        Mohan<span>.</span>
+      </a>
+
+      <p>
+        © <span id="year"></span> U Mohan Kumar.
+        All rights reserved.
+      </p>
+
+      <a href="#home" class="back-top">
+        Back to top ↑
+      </a>
+
     </div>
+
   </footer>
 
   <script src="script.js" defer></script>
