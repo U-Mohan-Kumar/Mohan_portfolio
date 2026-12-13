@@ -1,238 +1,492 @@
-// Mobile navigation
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", isOpen);
-});
+/* =========================================
+   PORTFOLIO JAVASCRIPT
+   U MOHAN KUMAR
+========================================= */
 
-document.querySelectorAll(".nav-links a").forEach((link) => {
-  link.addEventListener("click", () => {
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* =====================================
+     1. MOBILE NAVIGATION
+  ===================================== */
+
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  function closeMenu() {
+    if (!menuToggle || !navLinks) return;
+
     navLinks.classList.remove("open");
+    menuToggle.classList.remove("active");
+
     menuToggle.setAttribute("aria-expanded", "false");
-  });
-});
+    menuToggle.setAttribute(
+      "aria-label",
+      "Open navigation menu"
+    );
+  }
 
-// Automatically update the copyright year
-document.getElementById("year").textContent = new Date().getFullYear();
+  if (menuToggle && navLinks) {
 
-/*
-  OPTIONAL: Add YouTube demonstration videos.
-  1. Open your YouTube video.
-  2. Copy the video ID from its URL.
-     Example: https://www.youtube.com/watch?v=ABC123xyz
-     Video ID = ABC123xyz
-  3. Replace the placeholder inside the matching .video-placeholder with:
-     <iframe src="https://www.youtube-nocookie.com/embed/ABC123xyz"
-       title="Project demonstration" allowfullscreen loading="lazy"></iframe>
-  Keep your video public or unlisted so visitors can view it.
-*/
+    menuToggle.addEventListener("click", () => {
 
-/* ======================================
-   GLOBAL ELECTRONICS & NETWORK ANIMATION
-   ====================================== */
+      const isOpen = navLinks.classList.toggle("open");
 
-(() => {
-    const canvas = document.getElementById("network-bg");
+      menuToggle.classList.toggle("active", isOpen);
 
-    if (!canvas) return;
+      menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
 
-    const ctx = canvas.getContext("2d");
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen
+          ? "Close navigation menu"
+          : "Open navigation menu"
+      );
 
-    let width, height, nodes = [], mapDots = [];
-    let animationId;
-    let frame = 0;
+    });
 
-    const reducedMotion =
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Close menu after clicking a navigation link
+    navLinks.querySelectorAll("a").forEach(link => {
 
-    const continents = [
-        [[0.06,0.22],[0.12,0.12],[0.21,0.12],[0.25,0.20],
-         [0.22,0.29],[0.17,0.34],[0.15,0.46],[0.11,0.43],[0.08,0.33]],
-        [[0.20,0.48],[0.25,0.46],[0.28,0.55],[0.26,0.68],
-         [0.23,0.82],[0.20,0.72],[0.19,0.60]],
-        [[0.40,0.20],[0.47,0.14],[0.55,0.16],[0.59,0.25],
-         [0.55,0.31],[0.52,0.38],[0.48,0.34],[0.44,0.29]],
-        [[0.47,0.37],[0.54,0.34],[0.59,0.44],[0.57,0.60],
-         [0.53,0.77],[0.49,0.66],[0.46,0.51]],
-        [[0.57,0.18],[0.69,0.12],[0.84,0.17],[0.91,0.26],
-         [0.85,0.36],[0.76,0.34],[0.70,0.43],[0.62,0.34]],
-        [[0.80,0.55],[0.87,0.53],[0.90,0.62],[0.85,0.69],
-         [0.81,0.64]]
-    ];
+      link.addEventListener("click", closeMenu);
 
-    function insidePolygon(x, y, polygon) {
-        let inside = false;
+    });
 
-        for (let i = 0, j = polygon.length - 1;
-             i < polygon.length; j = i++) {
-            const xi = polygon[i][0], yi = polygon[i][1];
-            const xj = polygon[j][0], yj = polygon[j][1];
+    // Close menu when clicking outside
+    document.addEventListener("click", event => {
 
-            const intersect =
-                ((yi > y) !== (yj > y)) &&
-                (x < (xj - xi) * (y - yi) /
-                ((yj - yi) || 0.00001) + xi);
+      if (
+        !navLinks.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        closeMenu();
+      }
 
-            if (intersect) inside = !inside;
-        }
+    });
 
-        return inside;
+    // Close mobile menu on desktop screen size
+    window.addEventListener("resize", () => {
+
+      if (window.innerWidth > 760) {
+        closeMenu();
+      }
+
+    });
+
+  }
+
+
+  /* =====================================
+     2. AUTOMATIC COPYRIGHT YEAR
+  ===================================== */
+
+  const year = document.getElementById("year");
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
+
+  /* =====================================
+     3. WELCOME INTRO ANIMATION
+  ===================================== */
+
+  const intro = document.getElementById("introScreen");
+
+  const greeting = document.getElementById("introGreeting");
+  const title = document.getElementById("introTitle");
+  const subtitle = document.getElementById("introSubtitle");
+  const role = document.getElementById("introRole");
+
+  const progress = document.getElementById("introProgress");
+  const skip = document.getElementById("skipIntro");
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (intro) {
+
+    // Detect local time
+    const hour = new Date().getHours();
+
+    if (greeting) {
+
+      greeting.textContent =
+        hour < 12
+          ? "GOOD MORNING"
+          : hour < 17
+            ? "GOOD AFTERNOON"
+            : "GOOD EVENING";
+
     }
 
-    function createMap() {
-        mapDots = [];
+    let introTimer;
+    let progressTimer;
 
-        const step = width < 600 ? 0.025 : 0.016;
+    const duration = reducedMotion ? 500 : 5200;
 
-        for (let x = 0; x < 1; x += step) {
-            for (let y = 0.08; y < 0.88; y += step) {
-                if (continents.some(p => insidePolygon(x, y, p))) {
-                    mapDots.push({
-                        x: x * width,
-                        y: y * height,
-                        pulse: Math.random() * Math.PI * 2
-                    });
+    const startTime = performance.now();
+
+    // Finish intro
+    function finishIntro() {
+
+      if (introTimer) {
+        clearTimeout(introTimer);
+      }
+
+      if (progressTimer) {
+        cancelAnimationFrame(progressTimer);
+      }
+
+      intro.classList.add("hide");
+
+    }
+
+    // Progress bar animation
+    function animateProgress(now) {
+
+      if (!progress || intro.classList.contains("hide")) {
+        return;
+      }
+
+      const ratio = Math.min(
+        (now - startTime) / duration,
+        1
+      );
+
+      progress.style.width = `${ratio * 100}%`;
+
+      if (ratio < 1) {
+        progressTimer = requestAnimationFrame(animateProgress);
+      }
+
+    }
+
+    if (reducedMotion) {
+
+      finishIntro();
+
+    } else {
+
+      requestAnimationFrame(animateProgress);
+
+      // Intro text sequence
+      const steps = [
+
+        {
+          at: 0,
+          title: "Welcome to My Profile",
+          subtitle: "I'm U Mohan Kumar",
+          role: "Aspiring Network Engineer"
+        },
+
+        {
+          at: 1700,
+          title: "I'm U Mohan Kumar",
+          subtitle: "Electronics & Communication Engineering",
+          role: "Technology • Networking • Cybersecurity"
+        },
+
+        {
+          at: 3400,
+          title: "Aspiring Network Engineer",
+          subtitle: "Welcome to my professional portfolio",
+          role: "Explore my skills, projects and experience"
+        }
+
+      ];
+
+      steps.forEach(step => {
+
+        setTimeout(() => {
+
+          if (intro.classList.contains("hide")) {
+            return;
+          }
+
+          if (title) {
+            title.textContent = step.title;
+          }
+
+          if (subtitle) {
+            subtitle.textContent = step.subtitle;
+          }
+
+          if (role) {
+            role.textContent = step.role;
+          }
+
+          // Text animation
+          [title, subtitle, role].forEach(element => {
+
+            if (element) {
+
+              element.animate(
+                [
+                  {
+                    opacity: 0,
+                    transform: "translateY(10px)"
+                  },
+                  {
+                    opacity: 1,
+                    transform: "translateY(0)"
+                  }
+                ],
+                {
+                  duration: 450,
+                  easing: "ease-out"
                 }
+              );
+
             }
-        }
+
+          });
+
+        }, step.at);
+
+      });
+
+      introTimer = setTimeout(finishIntro, duration);
+
     }
 
-    function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Skip intro button
+    if (skip) {
+      skip.addEventListener("click", finishIntro);
+    }
 
-        width = window.innerWidth;
-        height = window.innerHeight;
+  }
 
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
 
-        canvas.style.width = width + "px";
-        canvas.style.height = height + "px";
+  /* =====================================
+     4. SCROLL REVEAL ANIMATIONS
+  ===================================== */
 
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const revealItems = document.querySelectorAll(".reveal");
 
-        nodes = Array.from(
-            { length: width < 600 ? 28 : 65 },
-            () => ({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                phase: Math.random() * Math.PI * 2
-            })
+  if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(
+
+      (entries, currentObserver) => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            currentObserver.unobserve(entry.target);
+
+          }
+
+        });
+
+      },
+
+      {
+        threshold: 0.12
+      }
+
+    );
+
+    revealItems.forEach(item => {
+      observer.observe(item);
+    });
+
+  } else {
+
+    revealItems.forEach(item => {
+      item.classList.add("visible");
+    });
+
+  }
+
+
+  /* =====================================
+     5. ANIMATED NETWORK BACKGROUND
+  ===================================== */
+
+  const canvas = document.getElementById("network-bg");
+
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+
+  if (!ctx) return;
+
+  const motionOff = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  let width = 0;
+  let height = 0;
+
+  let nodes = [];
+
+  let animationFrame = null;
+
+
+  // Canvas size adjustment
+  function resizeCanvas() {
+
+    const ratio = Math.min(
+      window.devicePixelRatio || 1,
+      2
+    );
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = Math.floor(width * ratio);
+    canvas.height = Math.floor(height * ratio);
+
+    ctx.setTransform(
+      ratio,
+      0,
+      0,
+      ratio,
+      0,
+      0
+    );
+
+    const count = Math.min(
+      75,
+      Math.max(
+        25,
+        Math.floor(width * height / 18000)
+      )
+    );
+
+    // Create network nodes
+    nodes = Array.from(
+      { length: count },
+      () => ({
+
+        x: Math.random() * width,
+        y: Math.random() * height,
+
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+
+        radius: Math.random() * 1.5 + 1
+
+      })
+    );
+
+  }
+
+
+  // Draw network connections
+  function drawNetwork() {
+
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = 0; i < nodes.length; i++) {
+
+      const node = nodes[i];
+
+      // Move nodes
+      if (!motionOff) {
+
+        node.x += node.vx;
+        node.y += node.vy;
+
+        // Bounce from screen edges
+        if (node.x < 0 || node.x > width) {
+          node.vx *= -1;
+        }
+
+        if (node.y < 0 || node.y > height) {
+          node.vy *= -1;
+        }
+
+      }
+
+
+      // Connect nearby nodes
+      for (let j = i + 1; j < nodes.length; j++) {
+
+        const other = nodes[j];
+
+        const dx = node.x - other.x;
+        const dy = node.y - other.y;
+
+        const distance = Math.sqrt(
+          dx * dx + dy * dy
         );
 
-        createMap();
-    }
+        if (distance < 145) {
 
-    function drawMap() {
-        mapDots.forEach(dot => {
-            const glow = 0.25 +
-                Math.abs(Math.sin(frame * 0.015 + dot.pulse)) * 0.45;
+          ctx.beginPath();
 
-            ctx.beginPath();
-            ctx.arc(dot.x, dot.y, 1.1, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(0, 145, 255, ${glow})`;
-            ctx.fill();
-        });
-    }
+          ctx.moveTo(node.x, node.y);
+          ctx.lineTo(other.x, other.y);
 
-    function drawConnections() {
-        nodes.forEach((node, i) => {
-            for (let j = i + 1; j < nodes.length; j++) {
-                const other = nodes[j];
+          ctx.strokeStyle =
+            `rgba(94, 170, 235, ${0.16 * (1 - distance / 145)})`;
 
-                const dx = other.x - node.x;
-                const dy = other.y - node.y;
-                const distance = Math.hypot(dx, dy);
+          ctx.lineWidth = 0.7;
 
-                if (distance < 145) {
-                    ctx.beginPath();
-                    ctx.moveTo(node.x, node.y);
-                    ctx.lineTo(other.x, other.y);
+          ctx.stroke();
 
-                    ctx.strokeStyle =
-                        `rgba(0, 145, 255, ${0.16 * (1-distance/145)})`;
-
-                    ctx.lineWidth = 0.8;
-                    ctx.stroke();
-
-                    // Moving data packet
-                    const progress = (frame * 0.006 + i * 0.13) % 1;
-
-                    const px = node.x + dx * progress;
-                    const py = node.y + dy * progress;
-
-                    ctx.beginPath();
-                    ctx.arc(px, py, 2, 0, Math.PI * 2);
-                    ctx.fillStyle = "#35dfff";
-                    ctx.shadowBlur = 10;
-                    ctx.shadowColor = "#00aaff";
-                    ctx.fill();
-                    ctx.shadowBlur = 0;
-                }
-            }
-
-            // Glowing network nodes
-            const pulse = 3 + Math.sin(frame * 0.035 + node.phase) * 1.3;
-
-            ctx.beginPath();
-            ctx.arc(node.x, node.y, pulse, 0, Math.PI * 2);
-            ctx.fillStyle = "#00c8ff";
-            ctx.shadowBlur = 12;
-            ctx.shadowColor = "#008cff";
-            ctx.fill();
-            ctx.shadowBlur = 0;
-        });
-    }
-
-    function drawWirelessSignals() {
-        const hubs = [
-            { x: width * 0.18, y: height * 0.42 },
-            { x: width * 0.50, y: height * 0.30 },
-            { x: width * 0.82, y: height * 0.43 }
-        ];
-
-        hubs.forEach(hub => {
-            for (let i = 0; i < 3; i++) {
-                const radius = ((frame * 0.8 + i * 35) % 100);
-
-                ctx.beginPath();
-                ctx.arc(hub.x, hub.y, radius, 0, Math.PI * 2);
-                ctx.strokeStyle =
-                    `rgba(0, 190, 255, ${1 - radius / 100})`;
-                ctx.lineWidth = 1;
-                ctx.stroke();
-            }
-
-            ctx.beginPath();
-            ctx.arc(hub.x, hub.y, 4, 0, Math.PI * 2);
-            ctx.fillStyle = "#55eaff";
-            ctx.fill();
-        });
-    }
-
-    function animate() {
-        ctx.clearRect(0, 0, width, height);
-
-        drawMap();
-        drawConnections();
-        drawWirelessSignals();
-
-        frame++;
-
-        if (!reducedMotion) {
-            animationId = requestAnimationFrame(animate);
         }
+
+      }
+
+
+      // Draw glowing network nodes
+      ctx.beginPath();
+
+      ctx.arc(
+        node.x,
+        node.y,
+        node.radius,
+        0,
+        Math.PI * 2
+      );
+
+      ctx.fillStyle = "rgba(103, 203, 239, 0.7)";
+
+      ctx.shadowBlur = 10;
+
+      ctx.shadowColor = "rgba(69, 224, 232, 0.6)";
+
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+
     }
 
-    resize();
-    animate();
+    // Continue animation
+    if (!motionOff) {
 
-    window.addEventListener("resize", () => {
-        cancelAnimationFrame(animationId);
-        resize();
-        animate();
-    });
-})();
+      animationFrame = requestAnimationFrame(drawNetwork);
 
+    }
+
+  }
+
+
+  // Start network background
+  resizeCanvas();
+
+  drawNetwork();
+
+
+  // Update background on window resize
+  window.addEventListener("resize", resizeCanvas);
+
+
+  // Stop animation when reduced motion is enabled
+  if (motionOff && animationFrame) {
+
+    cancelAnimationFrame(animationFrame);
+
+  }
+
+});
